@@ -6,9 +6,11 @@ public class FlyingHazard : MonoBehaviour
     public float waveHeight = 1.2f;
     public float waveSpeed = 4f;
     public float deadZoneX = -12f;
+    public GameObject explosionPrefab;
 
     private float startY;
     private float timer = 0f;
+    private bool hasExploded = false;
 
     void Start()
     {
@@ -28,4 +30,17 @@ public class FlyingHazard : MonoBehaviour
         Destroy(gameObject);
        }
      }
-   }   
+
+   private void OnCollisionEnter2D(Collision2D collision)
+   {
+        if (collision.gameObject.name !="Player") return;
+        if (hasExploded) return;
+        hasExploded = true;
+        
+        if (explosionPrefab != null) 
+        {
+          Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+          }
+          Destroy(gameObject);
+   }
+}
