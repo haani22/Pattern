@@ -4,17 +4,25 @@ public class PlayerFlap : MonoBehaviour
 {
     public float flapForce = 7f;
     public GameManager gameManager;
+    public GameObject shieldVisual;
 
     private Rigidbody2D rb;
     public bool isAlive = true;
+    private bool hasShield = false;
+    private float invincibleTimer = 0f;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        if (shieldVisual != null) shieldVisual.SetActive(false);
     }
 
     void Update()
     {
+        if (invincibleTimer > 0f)
+        {
+            invincibleTimer -= Time.deltaTime;
+        }
         if (isAlive && (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)))
     {
         rb.linearVelocity = Vector2.up * flapForce;
@@ -24,7 +32,23 @@ public class PlayerFlap : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!isAlive) return;
+        if (!isAlive || invincibleTimer > 0f) return;
+        if (hasShield)
+        {
+            hasShield= false;
+            if (shieldVisual != null) shieldVisual.SetActive(false);
+            invincibleTimer = 1f;
+            rb.linearVelocity = Vector2.up * flapForce;
+            SFXManager.Instance.PlayCrash();
+            ScreenShake.Instance.Shake();
+
+            PipeMove pipe = collision.gameObject.GetComponentInParent<PipeMove>();
+            if (pipe != null) Destroy(pipe.gameObject);
+
+            FlyingHazard bomb = collision.gameObject.GetComponentInParent<FlyingHazard>();
+            if (bomb != null) Destroy(bomb.gameObject);
+            return;
+        }
         isAlive = false;
         gameManager.GameOver();
         SFXManager.Instance.PlayCrash();
@@ -38,5 +62,18 @@ public class PlayerFlap : MonoBehaviour
             gameManager.AddScore();
             SFXManager.Instance.PlayScore();
         }
+        else if (isAlive && other.CompareTag("Coin"))
+        {
+            gameManager.AddCoin();
+            SFXManager.Instance.PlayScore();
+            Destroy(other.gameObject);
+        }
+    else if (isAlive && other.CompareTag("shield"))
+    {
+        hasShield = true;
+        if (shieldVisual !=null) shieldVisual.SetActive(true);
+        SFXManager.Instance.PlayScore();
+        Destroy(other.gameObject);
+    }
     }
 }
