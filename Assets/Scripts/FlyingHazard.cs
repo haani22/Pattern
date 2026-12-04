@@ -39,8 +39,9 @@ public class FlyingHazard : MonoBehaviour
         
         if (explosionPrefab != null) 
         {
-          Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-          }
-          Destroy(gameObject);
+          GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+          Destroy(explosion, 0.5f);
+        }
+        Destroy(gameObject);
    }
 }

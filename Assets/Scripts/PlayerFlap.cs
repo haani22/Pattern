@@ -68,7 +68,7 @@ public class PlayerFlap : MonoBehaviour
             SFXManager.Instance.PlayScore();
             Destroy(other.gameObject);
         }
-    else if (isAlive && other.CompareTag("shield"))
+    else if (isAlive && other.CompareTag("Shield"))
     {
         hasShield = true;
         if (shieldVisual !=null) shieldVisual.SetActive(true);

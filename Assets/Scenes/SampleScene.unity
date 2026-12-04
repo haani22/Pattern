@@ -3097,7 +3097,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpawner
   coinPrefab: {fileID: 8672264756951764439, guid: 0f22a5ee36d60cf4e81f4bf35476fca6, type: 3}
-  shieldPrefab: {fileID: 0}
+  shieldPrefab: {fileID: 4610900522564080485, guid: 38844963097b411498a660919728fbd8, type: 3}
   shieldChance: 0.25
   spawnInterval: 2.5
   minY: -2.5
@@ -4308,7 +4308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   flapForce: 7
   gameManager: {fileID: 596464805}
-  shieldVisual: {fileID: 0}
+  shieldVisual: {fileID: 61819200}
   isAlive: 1
 --- !u!114 &1772624774
 MonoBehaviour:
