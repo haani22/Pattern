@@ -19,6 +19,8 @@ public class PlayerFlap : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
+        
         if (invincibleTimer > 0f)
         {
             invincibleTimer -= Time.deltaTime;
