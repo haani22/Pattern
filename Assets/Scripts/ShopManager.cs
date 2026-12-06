@@ -10,6 +10,7 @@ public class SkinData
     public float flapForce = 7f;
     public float gravityScale = 2f;
     public TextMeshProUGUI buttonText;
+    public Color trailColor = Color.white;
 }
 
 public class ShopManager : MonoBehaviour
@@ -19,7 +20,7 @@ public class ShopManager : MonoBehaviour
     public PlayerFlap playerFlap;
     public WingFlap wingFlap;
     public Rigidbody2D playerRb;
-
+    public ParticleSystem thrusterTrail;
     private int equippedIndex = 0;
 
     void Start()
@@ -40,11 +41,13 @@ public class ShopManager : MonoBehaviour
         if (isUnlocked)
         {
             EquipSkin(index);
+            SFXManager.Instance.PlayButton();
         }
         else if (gameManager.SpendCoins(skins[index].price))
         {PlayerPrefs.SetInt("SkinUnlocked_" + index, 1);
         PlayerPrefs.Save();
         EquipSkin(index);
+        SFXManager.Instance.PlayBuy();
         }
     }
 
@@ -65,6 +68,11 @@ public class ShopManager : MonoBehaviour
         wingFlap.SetSkinSprites(skin.sprites);
         playerFlap.flapForce = skin.flapForce;
         playerRb.gravityScale = skin.gravityScale;
+        if (thrusterTrail != null)
+        {
+            var main = thrusterTrail.main;
+            main.startColor = skin.trailColor;
+        }    
     }
 
     void UpdateShopUI()
