@@ -7,6 +7,7 @@ TagManager:
   - ScoreZone
   - Coin
   - Shield
+  - Magnet
   layers:
   - Default
   - TransparentFX

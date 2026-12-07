@@ -5,6 +5,8 @@ public class ItemSpawner : MonoBehaviour
     public GameObject coinPrefab;
     public GameObject shieldPrefab;
     public float shieldChance = 0.25f;
+    public GameObject magnetPrefab;
+    public float magnetChance = 0.2f;
     public float spawnInterval = 2.5f;
     public float minY = -2.5f;
     public float maxY = 2.5f;
@@ -26,13 +28,19 @@ public class ItemSpawner : MonoBehaviour
     {
         float randomY = Random.Range(minY, maxY);
         Vector3 spawnPos = new Vector3(transform.position.x, randomY, 0f);
-        if (shieldPrefab != null && Random.value < shieldChance)
+        float roll = Random.value;
+
+        if (shieldPrefab != null && roll < shieldChance)
         {
             Instantiate(shieldPrefab, spawnPos, Quaternion.identity);
         }
+        else if (magnetPrefab != null && roll < shieldChance + magnetChance)
+        {
+            Instantiate(magnetPrefab, spawnPos, Quaternion.identity);
+        }
         else
         {
-        Instantiate(coinPrefab, spawnPos, Quaternion.identity);
-        }
+            Instantiate(coinPrefab, spawnPos, Quaternion.identity);
     }
+}
 }
