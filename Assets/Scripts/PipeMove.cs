@@ -15,23 +15,35 @@ public class PipeMove : MonoBehaviour
     void Start ()
     {
       startY = transform.position.y;
-      if (Random.value < moveChance)
+
+      float currentMoveChance = DifficultyManager.Instance != null
+      ? DifficultyManager.Instance.PipeMoveChance
+      : moveChance;
+
+      if (Random.value < currentMoveChance)
       {
         isMoving = true;
       }
     }
 
     void Update()
-  {
-    transform.position += Vector3.left * moveSpeed * Time.deltaTime;
-    if (isMoving)
-{ timer += Time.deltaTime;
-float newY = startY + Mathf.Sin(timer * verticalSpeed) * verticalRange;
-transform.position = new Vector3(transform.position.x, newY, 0f);
-}
-    if (transform.position.x < deadZoneX)
     {
+      float speedMult = DifficultyManager.Instance != null
+      ? DifficultyManager.Instance.SpeedMultiplier
+      : 1f;
+
+      transform.position += Vector3.left * (moveSpeed * speedMult) * Time.deltaTime;
+
+      if (isMoving)
+      {
+        timer += Time.deltaTime;
+        float newY = startY + Mathf.Sin(timer * verticalSpeed) * verticalRange;
+        transform.position = new Vector3(transform.position.x, newY, 0f);
+      }
+
+      if (transform.position.x < deadZoneX)
+      {
         Destroy(gameObject);
+      }
     }
-  }
 }

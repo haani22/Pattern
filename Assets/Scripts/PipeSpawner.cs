@@ -17,13 +17,19 @@ void Start()
 void Update()
 {
     timer += Time.deltaTime;
-    
-    if (timer >= spawnRate)
-{
-    SpawnPipe();
-    timer = 0f;
-}
-}
+
+    float currentSpawnRate = spawnRate;
+    if (DifficultyManager.Instance != null)
+    {
+        currentSpawnRate = spawnRate * DifficultyManager.Instance.SpawnDelayMultiplier;
+    }
+
+    if (timer >= currentSpawnRate)
+    {
+        SpawnPipe();
+        timer = 0f;
+        }
+    }    
 
 void SpawnPipe()
 {

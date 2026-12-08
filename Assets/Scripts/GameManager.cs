@@ -15,12 +15,22 @@ public class GameManager : MonoBehaviour
     {
         coins = PlayerPrefs.GetInt(COIN_KEY, 0);
         UpdateCoinUI();
+
+        if (DifficultyManager.Instance != null)
+        {
+            DifficultyManager.Instance.ResetDifficulty();
+        }
     }
 
     public void AddScore()
         {
             score++;
             scoreText.text = score.ToString();
+
+            if (DifficultyManager.Instance != null)
+            {
+                DifficultyManager.Instance.UpdateDifficulty(score);
+            }
         }
 
         public void AddCoin()
